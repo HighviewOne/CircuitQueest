@@ -11,11 +11,13 @@ import androidx.compose.foundation.background
 import androidx.compose.foundation.border
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
+import androidx.compose.foundation.layout.IntrinsicSize
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.fillMaxHeight
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
+import androidx.compose.foundation.layout.heightIn
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material3.Text
@@ -28,6 +30,7 @@ import androidx.compose.ui.geometry.Offset
 import androidx.compose.ui.graphics.Brush
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.Shadow
+import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.dp
 import com.circuitqueest.app.ui.theme.CqBlue
 import com.circuitqueest.app.ui.theme.CqBlueLight
@@ -83,7 +86,8 @@ fun XpBar(
     Box(
         modifier = modifier
             .fillMaxWidth()
-            .height(56.dp)
+            .heightIn(min = 56.dp)
+            .height(IntrinsicSize.Min)
             .clip(shape)
             .background(pal.surface)
             .border(1.dp, pal.border, shape)
@@ -118,17 +122,20 @@ fun XpBar(
         Row(
             modifier = Modifier
                 .fillMaxSize()
-                .padding(horizontal = Spacing.s16),
-            horizontalArrangement = Arrangement.SpaceBetween,
+                .padding(horizontal = Spacing.s16, vertical = Spacing.s4),
+            horizontalArrangement = Arrangement.spacedBy(Spacing.s8),
             verticalAlignment = Alignment.CenterVertically
         ) {
             Text(
                 text = "Level ${info.level} · ${totalXp} XP",
+                modifier = Modifier.weight(1f),
                 style = labelStyle,
                 color = CqText
             )
             Text(
                 text = "→ ${info.xpToNext} to Level ${info.level + 1}",
+                modifier = Modifier.weight(1f),
+                textAlign = TextAlign.End,
                 style = labelStyle,
                 color = CqText
             )

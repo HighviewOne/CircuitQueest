@@ -14,6 +14,7 @@ import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
+import androidx.compose.foundation.layout.heightIn
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.rememberScrollState
@@ -199,7 +200,7 @@ fun ResultScreen(
 
             Button(
                 onClick = onHome,
-                modifier = Modifier.fillMaxWidth().height(52.dp),
+                modifier = Modifier.fillMaxWidth().heightIn(min = 52.dp),
                 shape = RoundedCornerShape(Radius.md),
                 colors = ButtonDefaults.buttonColors(
                     containerColor = if (passed) CqGold else CqBlue,
@@ -220,7 +221,7 @@ fun ResultScreen(
                 Spacer(modifier = Modifier.height(Spacing.s8))
                 OutlinedButton(
                     onClick = { onReviewMistakes(topicId) },
-                    modifier = Modifier.fillMaxWidth().height(48.dp),
+                    modifier = Modifier.fillMaxWidth().heightIn(min = 48.dp),
                     shape = RoundedCornerShape(Radius.md),
                     colors = ButtonDefaults.outlinedButtonColors(contentColor = CqGold),
                     border = androidx.compose.foundation.BorderStroke(1.dp, CqGold.copy(alpha = 0.6f))
@@ -236,7 +237,7 @@ fun ResultScreen(
             Spacer(modifier = Modifier.height(Spacing.s8))
             OutlinedButton(
                 onClick = { onRetry(topicId) },
-                modifier = Modifier.fillMaxWidth().height(48.dp),
+                modifier = Modifier.fillMaxWidth().heightIn(min = 48.dp),
                 shape = RoundedCornerShape(Radius.md),
                 colors = ButtonDefaults.outlinedButtonColors(contentColor = CqTextDim),
                 border = androidx.compose.foundation.BorderStroke(1.dp, pal.border)
@@ -327,7 +328,7 @@ private fun StatCard(
     val shape = RoundedCornerShape(Radius.lg)
     Box(
         modifier = modifier
-            .height(80.dp)
+            .heightIn(min = 80.dp)
             .clip(shape)
             .background(bgColor)
             .border(1.dp, borderColor, shape),
@@ -395,7 +396,7 @@ private fun UpNextCard(next: Topic, bgColor: Color, onContinue: () -> Unit) {
             }
             Button(
                 onClick = onContinue,
-                modifier = Modifier.fillMaxWidth().height(44.dp),
+                modifier = Modifier.fillMaxWidth().heightIn(min = 48.dp),
                 shape = RoundedCornerShape(Radius.md),
                 colors = ButtonDefaults.buttonColors(
                     containerColor = CqGold, contentColor = bgColor

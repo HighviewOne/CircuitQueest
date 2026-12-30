@@ -25,6 +25,10 @@ import androidx.compose.ui.draw.clip
 import androidx.compose.ui.draw.rotate
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.vector.ImageVector
+import androidx.compose.ui.semantics.Role
+import androidx.compose.ui.semantics.clearAndSetSemantics
+import androidx.compose.ui.semantics.semantics
+import androidx.compose.ui.semantics.stateDescription
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
@@ -63,7 +67,8 @@ fun CategoryHeader(
             .clip(shape)
             .background(pal.surface)
             .border(1.dp, pal.border, shape)
-            .clickable(onClick = onClick)
+            .clickable(role = Role.Button, onClick = onClick)
+            .semantics { stateDescription = if (isExpanded) "Expanded" else "Collapsed" }
             .padding(Spacing.s16)
     ) {
         Row(
@@ -116,7 +121,7 @@ fun CategoryHeader(
                     text = "▾",
                     style = MonoLabel,
                     color = CqTextDim,
-                    modifier = Modifier.rotate(chevronRotation)
+                    modifier = Modifier.rotate(chevronRotation).clearAndSetSemantics {}
                 )
             }
         }

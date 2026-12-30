@@ -10,15 +10,19 @@ import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.ExperimentalLayoutApi
+import androidx.compose.foundation.layout.FlowRow
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
+import androidx.compose.foundation.layout.heightIn
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.items
+import androidx.compose.foundation.selection.toggleable
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.foundation.text.BasicTextField
 import androidx.compose.material.icons.Icons
@@ -28,8 +32,8 @@ import androidx.compose.material3.Icon
 import androidx.compose.material3.IconButton
 import androidx.compose.material3.Scaffold
 import androidx.compose.material3.Text
+import androidx.compose.material3.minimumInteractiveComponentSize
 import androidx.compose.runtime.Composable
-import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateListOf
 import androidx.compose.runtime.mutableStateOf
@@ -42,14 +46,18 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.graphics.SolidColor
+import androidx.compose.ui.semantics.Role
+import androidx.compose.ui.semantics.contentDescription
+import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
+import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import com.circuitqueest.app.data.content.Topic
 import com.circuitqueest.app.data.content.TopicCategories
 import com.circuitqueest.app.ui.components.CategoryHeader
-import com.circuitqueest.app.ui.components.TopicCard
 import com.circuitqueest.app.ui.components.StreakRow
+import com.circuitqueest.app.ui.components.TopicCard
 import com.circuitqueest.app.ui.components.XpBar
 import com.circuitqueest.app.ui.icons.SchematicIcons
 import com.circuitqueest.app.ui.theme.CqBlue
@@ -64,6 +72,7 @@ import com.circuitqueest.app.ui.theme.SpaceGrotesk
 import com.circuitqueest.app.ui.theme.Spacing
 import com.circuitqueest.app.viewmodel.HomeViewModel
 
+@OptIn(ExperimentalLayoutApi::class)
 @Composable
 fun HomeScreen(
     viewModel: HomeViewModel,
@@ -103,29 +112,38 @@ fun HomeScreen(
         ) {
             // ── App header ──────────────────────────────────────────────
             item {
-                Spacer(modifier = Modifier.height(Spacing.s16))
-                Row(
+                Spacer(modifier = Modifier.height(Spacing.s4))
+                // Wraps instead of squeezing the chips at large font sizes
+                FlowRow(
                     modifier = Modifier.fillMaxWidth(),
-                    verticalAlignment = Alignment.CenterVertically,
                     horizontalArrangement = Arrangement.SpaceBetween
                 ) {
                     Text(
                         text = "CircuitQuEEst",
+                        modifier = Modifier.align(Alignment.CenterVertically),
                         fontFamily = JetBrainsMono,
                         fontWeight = FontWeight.Bold,
                         fontSize = 18.sp,
                         letterSpacing = 0.9.sp,
                         color = CqText
                     )
-                    Row(horizontalArrangement = Arrangement.spacedBy(Spacing.s8)) {
+                    Row(
+                        verticalAlignment = Alignment.CenterVertically,
+                        horizontalArrangement = Arrangement.spacedBy(Spacing.s8)
+                    ) {
                         // Review chip: only when there are missed questions to replay
                         if (missedCount > 0) {
                             Box(
                                 modifier = Modifier
+                                    .minimumInteractiveComponentSize()
                                     .clip(RoundedCornerShape(100.dp))
                                     .background(CqGold.copy(alpha = 0.14f))
                                     .border(1.dp, CqGold, RoundedCornerShape(100.dp))
-                                    .clickable(onClickLabel = "Review missed questions") { onReview() }
+                                    .clickable(onClickLabel = "Review missed questions", role = Role.Button) { onReview() }
+                                    .semantics {
+                                        contentDescription = "$missedCount missed " +
+                                            if (missedCount == 1) "question" else "questions"
+                                    }
                                     .padding(horizontal = 10.dp, vertical = 4.dp)
                             ) {
                                 Text(text = "⟲ $missedCount", style = MonoLabel, color = CqGold)
@@ -134,6 +152,7 @@ fun HomeScreen(
                         // Blueprint mode toggle
                         Box(
                             modifier = Modifier
+                                .minimumInteractiveComponentSize()
                                 .clip(RoundedCornerShape(100.dp))
                                 .background(
                                     if (blueprintMode) CqBlue.copy(alpha = 0.18f) else pal.surface
@@ -143,7 +162,8 @@ fun HomeScreen(
                                     if (blueprintMode) CqBlue else pal.border,
                                     RoundedCornerShape(100.dp)
                                 )
-                                .clickable { onToggleBlueprint() }
+                                .toggleable(value = blueprintMode, role = Role.Switch) { onToggleBlueprint() }
+                                .semantics { contentDescription = "Blueprint mode" }
                                 .padding(horizontal = 10.dp, vertical = 4.dp)
                         ) {
                             Text(
@@ -169,7 +189,6 @@ fun HomeScreen(
                         }
                     }
                 }
-                Spacer(modifier = Modifier.height(Spacing.s12))
             }
 
             // ── XP bar ──────────────────────────────────────────────────
@@ -188,7 +207,7 @@ fun HomeScreen(
                 Box(
                     modifier = Modifier
                         .fillMaxWidth()
-                        .height(44.dp)
+                        .heightIn(min = 48.dp)
                         .clip(searchShape)
                         .background(pal.surface)
                         .border(1.dp, pal.border, searchShape)
@@ -225,17 +244,18 @@ fun HomeScreen(
                                     color = CqText
                                 ),
                                 cursorBrush = SolidColor(CqText),
-                                modifier = Modifier.fillMaxWidth()
+                                modifier = Modifier
+                                    .fillMaxWidth()
+                                    .semantics { contentDescription = "Search quests" }
                             )
                         }
                         if (searchQuery.isNotEmpty()) {
                             IconButton(
-                                onClick = { searchQuery = "" },
-                                modifier = Modifier.size(24.dp)
+                                onClick = { searchQuery = "" }
                             ) {
                                 Icon(
                                     imageVector = Icons.Default.Close,
-                                    contentDescription = "Clear",
+                                    contentDescription = "Clear search",
                                     tint = CqTextFaint,
                                     modifier = Modifier.size(14.dp)
                                 )

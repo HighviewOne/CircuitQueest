@@ -10,6 +10,8 @@ import androidx.compose.foundation.border
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.ExperimentalLayoutApi
+import androidx.compose.foundation.layout.FlowRow
 import androidx.compose.foundation.layout.IntrinsicSize
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Spacer
@@ -37,7 +39,6 @@ import androidx.compose.material3.Text
 import androidx.compose.material3.TopAppBar
 import androidx.compose.material3.TopAppBarDefaults
 import androidx.compose.runtime.Composable
-import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import androidx.compose.runtime.derivedStateOf
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.remember
@@ -52,6 +53,7 @@ import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
+import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import com.circuitqueest.app.data.content.LessonSection
 import com.circuitqueest.app.data.content.Topic
 import com.circuitqueest.app.navigation.LocalNavAnimatedVisibilityScope
@@ -188,6 +190,7 @@ fun LessonScreen(
 
 // ── Hero card ─────────────────────────────────────────────────────────────────
 
+@OptIn(ExperimentalLayoutApi::class)
 @Composable
 private fun HeroCard(topic: Topic, parallaxOffset: Float = 0f) {
     val sharedScope = LocalNavSharedTransitionScope.current
@@ -264,7 +267,10 @@ private fun HeroCard(topic: Topic, parallaxOffset: Float = 0f) {
                 color = Color.White.copy(alpha = 0.75f)
             )
             Spacer(modifier = Modifier.height(Spacing.s16))
-            Row(horizontalArrangement = Arrangement.spacedBy(Spacing.s8)) {
+            FlowRow(
+                horizontalArrangement = Arrangement.spacedBy(Spacing.s8),
+                verticalArrangement = Arrangement.spacedBy(Spacing.s8)
+            ) {
                 StatPill("~${topic.lesson.sections.size + 1} min")
                 StatPill("${topic.quiz.attemptSize} questions")
                 StatPill("+${QuizScoring.LESSON_XP} XP")
@@ -416,7 +422,7 @@ private fun StickyCtaBar(
             enabled = enabled,
             modifier = Modifier
                 .fillMaxWidth()
-                .height(52.dp),
+                .heightIn(min = 52.dp),
             shape = RoundedCornerShape(Radius.md),
             colors = ButtonDefaults.buttonColors(
                 containerColor = if (lessonCompleted) CqGold else CqBlue,

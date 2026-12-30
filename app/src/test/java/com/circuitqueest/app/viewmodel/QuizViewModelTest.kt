@@ -6,6 +6,9 @@ import com.circuitqueest.app.data.content.Quiz
 import com.circuitqueest.app.data.content.TopicsService
 import com.circuitqueest.app.data.db.entity.MissedQuestion
 import com.circuitqueest.app.data.repository.ProgressRepository
+import kotlin.test.assertEquals
+import kotlin.test.assertFalse
+import kotlin.test.assertTrue
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.ExperimentalCoroutinesApi
 import kotlinx.coroutines.test.UnconfinedTestDispatcher
@@ -22,9 +25,6 @@ import org.mockito.kotlin.never
 import org.mockito.kotlin.times
 import org.mockito.kotlin.verify
 import org.mockito.kotlin.whenever
-import kotlin.test.assertEquals
-import kotlin.test.assertFalse
-import kotlin.test.assertTrue
 
 @OptIn(ExperimentalCoroutinesApi::class)
 class QuizViewModelTest {
@@ -107,6 +107,61 @@ class QuizViewModelTest {
 
         assertEquals(1, viewModel.quizState.value.currentIndex)
         verify(repository, never()).recordQuizResult(any(), any(), any())
+    }
+
+    // ── Restored after Android kills the app ────────────────────────────────
+
+    /** A new view model from the state Android would have saved. */
+    private fun SavedStateHandle.restored() = SavedStateHandle(keys().associateWith { get<Any?>(it) })
+
+    @Test
+    fun killedMidQuiz_comesBackToTheSameQuestionsPositionAndScore() = runTest {
+        val handle = SavedStateHandle(mapOf("topicId" to topicId))
+        val before = QuizViewModel(mock(), handle)
+        repeat(3) {
+            before.answerCurrentCorrectly()
+            before.nextQuestion()
+        }
+
+        val after = QuizViewModel(mock(), handle.restored())
+
+        assertEquals(before.drawnQuestions, after.drawnQuestions)
+        assertEquals(before.quizState.value, after.quizState.value)
+        assertEquals(before.currentQuestion.value, after.currentQuestion.value)
+        assertEquals(null, after.feedback.value)
+    }
+
+    @Test
+    fun killedAfterAnswering_showsTheResultAgain_andCannotScoreTwice() = runTest {
+        val handle = SavedStateHandle(mapOf("topicId" to topicId))
+        val before = QuizViewModel(mock(), handle)
+        before.answerCurrentCorrectly()
+
+        val after = QuizViewModel(mock(), handle.restored())
+        assertEquals(before.feedback.value, after.feedback.value)
+        after.answerCurrentCorrectly()
+
+        assertEquals(1, after.quizState.value.score)
+    }
+
+    @Test
+    fun killedMidReview_keepsTheOriginalQueue() = runTest {
+        val handle = SavedStateHandle(mapOf("topicId" to QuizViewModel.REVIEW_ALL, "review" to true))
+        val repository: ProgressRepository = mock()
+        whenever(repository.getMissedQuestions(null)).thenReturn(
+            listOf(MissedQuestion(topicId, "ohm_ni1"), MissedQuestion(topicId, questions[0].id))
+        )
+        val before = QuizViewModel(repository, handle)
+        before.answerCurrentCorrectly()
+        before.nextQuestion()
+        // The first answer cleared that question from the database
+        val later: ProgressRepository = mock()
+        whenever(later.getMissedQuestions(null)).thenReturn(listOf(MissedQuestion(topicId, questions[0].id)))
+
+        val after = QuizViewModel(later, handle.restored())
+
+        assertEquals(before.drawnQuestions, after.drawnQuestions)
+        assertEquals(1, after.quizState.value.currentIndex)
     }
 
     // ── Review mode ─────────────────────────────────────────────────────────

@@ -2,7 +2,7 @@
 
 ## Overview
 
-CircuitQuEEst has 235 JVM unit tests and 55 instrumented tests (plus 6 store-screenshot tests that run separately). This guide explains the testing strategy, how to run tests, and how to add new ones.
+CircuitQuEEst has 238 JVM unit tests and 58 instrumented tests (plus 6 store-screenshot tests that run separately). This guide explains the testing strategy, how to run tests, and how to add new ones.
 
 ## Test Pyramid
 
@@ -14,7 +14,7 @@ CircuitQuEEst has 235 JVM unit tests and 55 instrumented tests (plus 6 store-scr
         ║   Database Tests (30 tests)       ║
         ║   Room DAOs, Migrations, Import   ║
         ╠═══════════════════════════════════╣
-        ║   Unit Tests (235 tests)          ║
+        ║   Unit Tests (238 tests)          ║
         ║   Logic, Repository, Edge         ║
         ║   Cases, Content Modules          ║
         ╚═══════════════════════════════════╝
@@ -133,16 +133,16 @@ Coverage isn't measured (no JaCoCo/Kover set up), so this lists test counts only
 |------|-----------:|-------------:|
 | Content modules, question pools + TopicsService | 94 | - |
 | Scoring + edge cases | 35 | - |
-| ViewModels | 27 | - |
+| ViewModels | 30 | - |
 | Room DAOs, migrations, legacy import | 22 | 30 |
 | ProgressRepository | 21 | - |
 | Streaks | 8 | - |
 | Navigation | 13 | - |
 | Quiz flow (integration) | 6 | - |
 | UI helpers (search, numeric parsing, fonts) | 9 | - |
-| Compose components | - | 9 |
+| Compose components | - | 12 |
 | Screens (Home, Quiz, Result) | - | 16 |
-| **Total** | **235** | **55** |
+| **Total** | **238** | **58** |
 
 `StoreScreenshots` (6 tests) only runs in `screenshots.yml`; `build.yml` excludes it.
 

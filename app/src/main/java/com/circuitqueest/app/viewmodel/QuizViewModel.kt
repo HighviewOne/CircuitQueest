@@ -8,11 +8,12 @@ import com.circuitqueest.app.data.content.TopicsService
 import com.circuitqueest.app.data.repository.ProgressRepository
 import com.circuitqueest.app.util.QuizScoring
 import dagger.hilt.android.lifecycle.HiltViewModel
+import javax.inject.Inject
+import kotlin.random.Random
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.flow.asStateFlow
 import kotlinx.coroutines.launch
-import javax.inject.Inject
 
 data class QuizState(
     val topicId: String = "",
@@ -35,12 +36,18 @@ data class QuizFeedback(
 @HiltViewModel
 class QuizViewModel @Inject constructor(
     private val repository: ProgressRepository,
-    savedStateHandle: SavedStateHandle
+    private val savedStateHandle: SavedStateHandle
 ) : ViewModel() {
 
     /** A topic id, or [REVIEW_ALL] for a review across every topic. */
     private val topicId: String = checkNotNull(savedStateHandle["topicId"])
     private val isReview: Boolean = savedStateHandle.get<Boolean>("review") ?: false
+
+    /**
+     * Seeds this attempt's draw. Saved with the position, score and current answer, so if Android
+     * kills the app in the background the same quiz comes back where it was.
+     */
+    private val seed: Long = savedStateHandle[KEY_SEED] ?: Random.nextLong().also { savedStateHandle[KEY_SEED] = it }
 
     /** Questions paired with the topic they belong to (ids are only unique per topic). */
     private var questions: List<Pair<String, Question>> = emptyList()
@@ -66,17 +73,24 @@ class QuizViewModel @Inject constructor(
             val topic = TopicsService.allTopics.find { it.id == topicId }
             _quizState.value = QuizState(topicId = topicId, quizTitle = topic?.quiz?.title ?: "Quiz")
             // A fresh draw from the topic's pool: random order, new numbers, shuffled options
-            start(topic?.quiz?.drawAttempt().orEmpty().map { topicId to it })
+            start(topic?.quiz?.drawAttempt(Random(seed)).orEmpty().map { topicId to it })
         }
     }
 
     private suspend fun loadReviewQuestions(): List<Pair<String, Question>> {
         val byTopic = TopicsService.allTopics.associateBy { it.id }
-        val scope = topicId.takeUnless { it == REVIEW_ALL }
+        // Answers clear the queue as they're given, so keep the list this review started with.
+        val queue: List<String> = savedStateHandle.get<ArrayList<String>>(KEY_REVIEW_QUEUE)
+            ?: repository.getMissedQuestions(topicId.takeUnless { it == REVIEW_ALL })
+                .map { it.topicId + QUEUE_SEPARATOR + it.questionId }
+                .also { savedStateHandle[KEY_REVIEW_QUEUE] = ArrayList(it) }
+        val random = Random(seed)
         // Skip entries whose question no longer exists in the content. A missed generated
         // question comes back with new numbers: the concept is reviewed, not the answer.
-        return repository.getMissedQuestions(scope).mapNotNull { missed ->
-            byTopic[missed.topicId]?.quiz?.find(missed.questionId)?.let { missed.topicId to it }
+        return queue.mapNotNull { entry ->
+            val missedTopic = entry.substringBefore(QUEUE_SEPARATOR)
+            val questionId = entry.substringAfter(QUEUE_SEPARATOR)
+            byTopic[missedTopic]?.quiz?.find(questionId, random)?.let { missedTopic to it }
         }
     }
 
@@ -85,8 +99,20 @@ class QuizViewModel @Inject constructor(
 
     private fun start(loaded: List<Pair<String, Question>>) {
         questions = loaded
-        _quizState.value = _quizState.value.copy(totalQuestions = loaded.size, isLoading = false)
-        _currentQuestion.value = loaded.firstOrNull()?.second
+        val index = savedStateHandle.get<Int>(KEY_INDEX)?.takeIf { it in loaded.indices } ?: 0
+        val question = loaded.getOrNull(index)?.second
+        _quizState.value = _quizState.value.copy(
+            currentIndex = index,
+            score = savedStateHandle[KEY_SCORE] ?: 0,
+            totalQuestions = loaded.size,
+            isLoading = false
+        )
+        _currentQuestion.value = question
+        // Already answered but not moved on: show the result again rather than allow a second try
+        val answered: Boolean? = savedStateHandle[KEY_ANSWERED_CORRECTLY]
+        if (question != null && answered != null) {
+            _feedback.value = QuizFeedback(isCorrect = answered, explanation = question.explanation)
+        }
     }
 
     fun answerMultipleChoice(selectedIndex: Int) {
@@ -108,6 +134,8 @@ class QuizViewModel @Inject constructor(
             )
         }
         _feedback.value = QuizFeedback(isCorrect = isCorrect, explanation = question.explanation)
+        savedStateHandle[KEY_SCORE] = _quizState.value.score
+        savedStateHandle[KEY_ANSWERED_CORRECTLY] = isCorrect
 
         // Wrong answers queue the question for review; right ones clear it.
         val questionTopic = questions[_quizState.value.currentIndex].first
@@ -142,10 +170,19 @@ class QuizViewModel @Inject constructor(
         _quizState.value = _quizState.value.copy(currentIndex = nextIndex)
         _currentQuestion.value = questions[nextIndex].second
         _feedback.value = null
+        savedStateHandle[KEY_INDEX] = nextIndex
+        savedStateHandle.remove<Boolean>(KEY_ANSWERED_CORRECTLY)
     }
 
     companion object {
         /** Route topic id meaning "review missed questions from every topic". */
         const val REVIEW_ALL = "all"
+
+        private const val KEY_SEED = "quiz_seed"
+        private const val KEY_INDEX = "quiz_index"
+        private const val KEY_SCORE = "quiz_score"
+        private const val KEY_ANSWERED_CORRECTLY = "quiz_answered_correctly"
+        private const val KEY_REVIEW_QUEUE = "review_queue"
+        private const val QUEUE_SEPARATOR = "|"
     }
 }
