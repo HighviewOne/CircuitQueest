@@ -9,17 +9,19 @@ import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Spacer
+import androidx.compose.foundation.layout.defaultMinSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.heightIn
 import androidx.compose.foundation.layout.padding
-import androidx.compose.foundation.layout.size
+import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.selection.selectable
 import androidx.compose.foundation.selection.selectableGroup
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.foundation.text.BasicTextField
 import androidx.compose.foundation.text.KeyboardActions
 import androidx.compose.foundation.text.KeyboardOptions
+import androidx.compose.foundation.verticalScroll
 import androidx.compose.material3.Button
 import androidx.compose.material3.ButtonDefaults
 import androidx.compose.material3.Text
@@ -201,7 +203,7 @@ private fun OptionCard(
     ) {
         Box(
             modifier = Modifier
-                .size(32.dp)
+                .defaultMinSize(minWidth = 32.dp, minHeight = 32.dp)
                 .clip(RoundedCornerShape(Radius.sm))
                 .background(chipBg)
                 .border(1.dp, chipBorder, RoundedCornerShape(Radius.sm)),
@@ -398,6 +400,8 @@ fun AnswerFeedback(
         modifier = modifier
             .fillMaxWidth()
             .clip(shape)
+            // Opaque base: the panel slides over the options, which must not show through the text
+            .background(pal.bg)
             .background(color.copy(alpha = 0.08f))
             .border(1.dp, color.copy(alpha = 0.4f), shape)
             .padding(Spacing.s24)
@@ -410,8 +414,10 @@ fun AnswerFeedback(
                 fontSize = 18.sp,
                 color = color
             )
+            // Scrolls when long or in large text, so "Next" always stays on screen
             Text(text = explanation, fontFamily = SpaceGrotesk, fontSize = 14.sp,
-                lineHeight = 20.sp, color = CqText)
+                lineHeight = 20.sp, color = CqText,
+                modifier = Modifier.weight(1f, fill = false).verticalScroll(rememberScrollState()))
             Spacer(modifier = Modifier.height(Spacing.s4))
             Button(
                 onClick = onNext,
