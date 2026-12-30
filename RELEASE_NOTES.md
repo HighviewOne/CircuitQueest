@@ -1,3 +1,39 @@
+# CircuitQuEEst v2.7.1 — Corrections
+
+**Release Date:** TBD
+**APK size:** ~2 MB (R8-shrunk release build)
+**Requires:** Android 8.0+
+
+> Installs as an update over any earlier version and keeps your progress, including your review queue.
+
+### Corrected
+All 42 lessons were reviewed, and these were wrong or misleading:
+- **Sensors:** the Wheatstone bridge formula didn't give 0 V at balance.
+- **MOSFETs:** input impedance is above 10¹² Ω, not 10¹ Ω.
+- **Transformers:** matching 50 Ω to 800 Ω takes a 1:4 turns ratio, not 4:1.
+- **Biomedical Electronics:** the patient leakage limit is 100 µA for Type B/BF and 10 µA for Type CF, not 10 µA for all.
+- **ML Hardware:** HBM3 is about 0.8 TB/s per stack; 3+ TB/s is a whole GPU.
+- **Audio Electronics and DSP:** 16-bit audio is about 98 dB and 24-bit about 146 dB, matching the lesson's own formula.
+- **AC Circuits:** Peak/√2 is only for sine waves, and minimum impedance at resonance is only for series RLC.
+- **Capacitors & Inductors:** after one time constant a discharging capacitor is down to 36.8%, not at 63.2%.
+- **PCB Design:** no longer recommends splitting analog and digital grounds; EAGLE replaced by Fusion.
+- **Semiconductor Physics:** silicon's n_i is about 1.0 × 10¹⁰ /cm³ (older books say 1.5 × 10¹⁰).
+- **Renewable Energy, Electric Vehicles, IoT:** solar cell voltages and efficiency, NACS and CCS, and Bluetooth LE and Sigfox brought up to date.
+- Smaller fixes in Ohm's Law, Series & Parallel, Kirchhoff's Laws, Thévenin & Norton, Diodes, Communication Systems, Signal Integrity, Power Electronics and VLSI.
+
+### Added
+- **Op-Amps:** supply limits and saturation, a difference amplifier section, and two new questions (437 in all).
+- **Thévenin & Norton:** finding R_th with dependent sources.
+
+### Fixed in the app
+- Rotating the phone no longer clears an answer you haven't submitted.
+- If Android closes the app in the background mid-quiz, you come back to the same question with your score.
+- **TalkBack:** answer options announce whether they're selected, right or wrong; the Blueprint switch, category headers and text fields are labeled.
+- Right and wrong answers are marked ✓ and ✗, not only by color.
+- Bigger touch targets on the quest map, and layouts that grow with large font sizes.
+
+---
+
 # CircuitQuEEst v2.7 — Deeper Practice
 
 **Release Date:** November 13, 2026

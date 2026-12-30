@@ -1,4 +1,9 @@
-New in 2.7:
+New in 2.7.1:
+• Corrected facts and formulas in more than 20 lessons.
+• Quizzes keep your place if you rotate the phone or switch apps.
+• Better TalkBack and large-text support.
+
+Also recent:
 • Bigger question pools for all 42 topics. Each quiz draws 7 questions, and numeric problems get new numbers every time.
 • Study streaks: see how many days in a row you've studied.
 • Review mode: replay the questions you missed until you get them right.
