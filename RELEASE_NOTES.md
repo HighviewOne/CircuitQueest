@@ -1,6 +1,6 @@
 # CircuitQuEEst v2.7.1 — Corrections
 
-**Release Date:** TBD
+**Release Date:** December 29, 2026
 **APK size:** ~2 MB (R8-shrunk release build)
 **Requires:** Android 8.0+
 
