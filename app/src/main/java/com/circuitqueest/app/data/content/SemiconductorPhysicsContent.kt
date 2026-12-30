@@ -40,8 +40,8 @@ object SemiconductorPhysicsContent {
                 ),
                 LessonSection(
                     heading = "Intrinsic Semiconductors",
-                    content = "Pure (intrinsic) silicon has 4 valence electrons and forms covalent bonds with its neighbors in a crystal lattice.\n\nAt room temperature, thermal energy frees some electrons from their bonds, creating two charge carriers:\n\u2022 Free electrons in the conduction band (negative charge)\n\u2022 Holes left behind in the valence band (positive charge)\n\nIn intrinsic silicon, the number of electrons equals the number of holes: n = p = n_i \u2248 1.5 \u00D7 10\u00B9\u2070 per cm\u00B3 at 300K.",
-                    formula = "n \u00D7 p = n_i\u00B2\nn_i \u2248 1.5 \u00D7 10\u00B9\u2070 /cm\u00B3 (Si, 300K)",
+                    content = "Pure (intrinsic) silicon has 4 valence electrons and forms covalent bonds with its neighbors in a crystal lattice.\n\nAt room temperature, thermal energy frees some electrons from their bonds, creating two charge carriers:\n\u2022 Free electrons in the conduction band (negative charge)\n\u2022 Holes left behind in the valence band (positive charge)\n\nIn intrinsic silicon, the number of electrons equals the number of holes: n = p = n_i \u2248 1.0 \u00D7 10\u00B9\u2070 per cm\u00B3 at 300K. (Many older textbooks use 1.5 \u00D7 10\u00B9\u2070.)",
+                    formula = "n \u00D7 p = n_i\u00B2\nn_i \u2248 1.0 \u00D7 10\u00B9\u2070 /cm\u00B3 (Si, 300K)",
                     keyPoint = "Intrinsic: equal electrons and holes; n = p = n_i"
                 ),
                 LessonSection(

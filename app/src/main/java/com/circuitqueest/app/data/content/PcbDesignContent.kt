@@ -63,12 +63,12 @@ object PcbDesignContent {
                 ),
                 LessonSection(
                     heading = "Ground Planes and Return Paths",
-                    content = "A continuous ground plane is crucial for good signal integrity. Every signal current needs a return path, and the return current flows through the ground plane directly beneath the trace.\n\nRules for ground planes:\n\u2022 Keep the ground plane continuous \u2014 avoid splits and gaps\n\u2022 Don't route signals across ground plane breaks\n\u2022 Keep high-speed signals on layers adjacent to a ground plane\n\u2022 Separate analog and digital grounds, joining at a single point if needed\n\nA solid ground plane also acts as a shield against electromagnetic interference.",
+                    content = "A continuous ground plane is crucial for good signal integrity. Every signal current needs a return path, and the return current flows through the ground plane directly beneath the trace.\n\nRules for ground planes:\n\u2022 Keep the ground plane continuous \u2014 avoid splits and gaps\n\u2022 Don't route signals across ground plane breaks\n\u2022 Keep high-speed signals on layers adjacent to a ground plane\n\u2022 In mixed-signal boards, use one solid ground plane and keep the analog and digital parts in separate areas of the board. Split the plane only if a chip's datasheet calls for it\n\nA solid ground plane also acts as a shield against electromagnetic interference.",
                     keyPoint = "Unbroken ground plane = clean return paths = low noise"
                 ),
                 LessonSection(
                     heading = "Design Rules and Manufacturing",
-                    content = "PCB manufacturers have minimum specifications:\n\n\u2022 Minimum trace width: typically 6mil (0.15mm)\n\u2022 Minimum spacing: typically 6mil between traces\n\u2022 Minimum drill size: typically 0.3mm\n\u2022 Minimum annular ring: 0.125mm around vias\n\nDesign Rule Check (DRC) verifies your layout meets these constraints before fabrication. Output files (Gerbers, drill files, BOM, pick-and-place) are sent to the manufacturer.\n\nCommon tools: KiCad (free), Altium Designer, Eagle, EasyEDA.",
+                    content = "PCB manufacturers have minimum specifications:\n\n\u2022 Minimum trace width: typically 6mil (0.15mm)\n\u2022 Minimum spacing: typically 6mil between traces\n\u2022 Minimum drill size: typically 0.3mm\n\u2022 Minimum annular ring: 0.125mm around vias\n\nDesign Rule Check (DRC) verifies your layout meets these constraints before fabrication. Output files (Gerbers, drill files, BOM, pick-and-place) are sent to the manufacturer.\n\nCommon tools: KiCad (free), Altium Designer, Autodesk Fusion (which replaced EAGLE), EasyEDA.",
                     keyPoint = "Always run DRC before sending to fab; know your manufacturer's capabilities"
                 )
             )

@@ -15,7 +15,7 @@ object RenewableEnergyContent {
     private val panelAreas = listOf(1.6, 1.7, 1.9, 2.0)
     private val availablePowers = listOf(10.0, 50.0, 100.0, 500.0)
     private val cellCounts = listOf(36.0, 60.0, 72.0, 96.0)
-    private val cellVoltages = listOf(0.5, 0.6, 0.65)
+    private val cellVoltages = listOf(0.6, 0.65, 0.7)
     private val windSpeeds = listOf(4.0, 5.0, 6.0)
     private val speedFactors = listOf(1.5, 2.0, 3.0)
     private val rotorDiameters = listOf(2.0, 10.0, 40.0, 80.0)
@@ -34,15 +34,15 @@ object RenewableEnergyContent {
             sections = listOf(
                 LessonSection(
                     heading = "Solar Cell Physics",
-                    content = "A solar cell is a large-area PN junction diode that converts sunlight directly into electricity through the photovoltaic effect.\n\nWhen photons with energy greater than the band gap (1.12eV for silicon) strike the cell, they create electron-hole pairs. The junction's built-in electric field separates them, producing current.\n\nA single silicon solar cell produces ~0.5\u20130.6V open-circuit. Cells are connected in series for higher voltage and in parallel for higher current. A typical 60-cell panel produces ~30V.",
-                    formula = "V_oc \u2248 0.5\u20130.6V per cell\nP = V_mp \u00D7 I_mp",
+                    content = "A solar cell is a large-area PN junction diode that converts sunlight directly into electricity through the photovoltaic effect.\n\nWhen photons with energy greater than the band gap (1.12eV for silicon) strike the cell, they create electron-hole pairs. The junction's built-in electric field separates them, producing current.\n\nA single modern silicon solar cell produces ~0.65\u20130.74V open-circuit (older cells: ~0.6V). Cells are connected in series for higher voltage and in parallel for higher current. A 60-cell panel has an open-circuit voltage of about 40V, and delivers its maximum power at a somewhat lower voltage.",
+                    formula = "V_oc \u2248 0.65\u20130.74V per cell\nP = V_mp \u00D7 I_mp",
                     keyPoint = "Solar cell = PN junction; photons create electron-hole pairs that produce current"
                 ),
                 LessonSection(
                     heading = "Solar Panel Characteristics",
-                    content = "A solar panel's I-V curve shows how current varies with voltage:\n\n\u2022 Short-circuit current (I_sc): maximum current (voltage = 0)\n\u2022 Open-circuit voltage (V_oc): maximum voltage (current = 0)\n\u2022 Maximum Power Point (MPP): the V\u00D7I point that delivers the most power\n\nEfficiency = P_out / (Irradiance \u00D7 Area). Typical silicon panels are 18\u201322% efficient. Standard test conditions: 1000 W/m\u00B2 irradiance, 25\u00B0C.\n\nHigher temperature reduces V_oc (~\u22120.3%/\u00B0C), lowering power output.",
+                    content = "A solar panel's I-V curve shows how current varies with voltage:\n\n\u2022 Short-circuit current (I_sc): maximum current (voltage = 0)\n\u2022 Open-circuit voltage (V_oc): maximum voltage (current = 0)\n\u2022 Maximum Power Point (MPP): the V\u00D7I point that delivers the most power\n\nEfficiency = P_out / (Irradiance \u00D7 Area). Current silicon panels are about 20\u201324% efficient. Standard test conditions: 1000 W/m\u00B2 irradiance, 25\u00B0C.\n\nHigher temperature reduces V_oc (~\u22120.3%/\u00B0C), lowering power output.",
                     formula = "\u03B7 = P_max / (G \u00D7 A) \u00D7 100%\nG = 1000 W/m\u00B2 (STC)",
-                    keyPoint = "MPP is where V\u00D7I is maximized; efficiency 18\u201322% for silicon"
+                    keyPoint = "MPP is where V\u00D7I is maximized; efficiency about 20\u201324% for silicon"
                 ),
                 LessonSection(
                     heading = "Maximum Power Point Tracking (MPPT)",
@@ -146,7 +146,7 @@ object RenewableEnergyContent {
                     val n = cellCounts.pick(r)
                     val vc = cellVoltages.pick(r)
                     Numeric(
-                        text = "A ${fmt(n)}-cell solar panel has its cells in series, each giving ${fmt(vc)}V. What is the panel's " +
+                        text = "A ${fmt(n)}-cell solar panel has its cells in series, each with an open-circuit voltage of ${fmt(vc)}V. What is the panel's " +
                             "open-circuit voltage in Volts? Round to 2 decimal places.",
                         answer = n * vc, unit = "V",
                         explanation = "Series cells add: V_oc = ${fmt(n)} × ${fmt(vc)}V = ${fmt(n * vc, 2)}V"

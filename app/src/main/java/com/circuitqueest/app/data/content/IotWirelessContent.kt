@@ -40,13 +40,13 @@ object IotWirelessContent {
                 ),
                 LessonSection(
                     heading = "Wi-Fi and Bluetooth/BLE",
-                    content = "Short-range wireless standards for IoT:\n\n\u2022 Wi-Fi (802.11): high data rate (Mbps), medium range (~50m indoors), high power consumption. Best for streaming data, cameras, and devices with mains power.\n\n\u2022 Bluetooth Classic: medium data rate (1\u20133 Mbps), short range (~10m), moderate power. Used for audio and continuous data streams.\n\n\u2022 Bluetooth Low Energy (BLE): low data rate (1 Mbps), short range (~30m), very low power. Ideal for sensors, beacons, and wearables. Can run for years on a coin cell.",
-                    formula = "BLE: 1 Mbps, ~30m, \u00B5W average\nWi-Fi: 100+ Mbps, ~50m, mW average",
+                    content = "Short-range wireless standards for IoT:\n\n\u2022 Wi-Fi (802.11): high data rate (Mbps), medium range (~50m indoors), high power consumption. Best for streaming data, cameras, and devices with mains power.\n\n\u2022 Bluetooth Classic: medium data rate (1\u20133 Mbps), short range (~10m), moderate power. Used for audio and continuous data streams.\n\n\u2022 Bluetooth Low Energy (BLE): low data rate (1\u20132 Mbps), short range (~30m indoors, with a slower long-range mode that reaches much further), very low power. Ideal for sensors, beacons, and wearables. Can run for years on a coin cell.",
+                    formula = "BLE: 1\u20132 Mbps, ~30m, \u00B5W average\nWi-Fi: 100+ Mbps, ~50m, mW average",
                     keyPoint = "BLE: best for low-power sensors; Wi-Fi: best for high-bandwidth, powered devices"
                 ),
                 LessonSection(
                     heading = "LoRa and LPWAN",
-                    content = "Low-Power Wide-Area Networks (LPWAN) provide long range with minimal power:\n\n\u2022 LoRa/LoRaWAN: 2\u201315 km range, very low data rate (0.3\u201350 kbps), years of battery life. Uses chirp spread spectrum modulation for noise immunity. Ideal for smart agriculture, utility metering, and asset tracking.\n\n\u2022 Sigfox: ultra-narrowband, up to 50 km, only 140 messages/day (12 bytes each). Extremely simple and low cost.\n\n\u2022 NB-IoT: uses existing cellular infrastructure, 1\u201310 km, moderate data rates. Requires a SIM card and cellular subscription.",
+                    content = "Low-Power Wide-Area Networks (LPWAN) provide long range with minimal power:\n\n\u2022 LoRa/LoRaWAN: 2\u201315 km range, very low data rate (0.3\u201350 kbps), years of battery life. Uses chirp spread spectrum modulation for noise immunity. Ideal for smart agriculture, utility metering, and asset tracking.\n\n\u2022 Sigfox: ultra-narrowband, up to 50 km, only 140 messages/day (12 bytes each). Extremely simple and low cost. The original company went bankrupt in 2022 and UnaBiz took it over, so check coverage before choosing it.\n\n\u2022 NB-IoT: uses existing cellular infrastructure, 1\u201310 km, moderate data rates. Requires a SIM card and cellular subscription.",
                     formula = "LoRa: 2\u201315 km, 0.3\u201350 kbps\nNB-IoT: 1\u201310 km, ~100 kbps",
                     keyPoint = "LoRa: km-range on a battery for years; trade-off is very low data rate"
                 ),

@@ -15,8 +15,8 @@ android {
         applicationId = "com.circuitqueest.app"
         minSdk = 26
         targetSdk = 36
-        versionCode = 28
-        versionName = "2.7"
+        versionCode = 29
+        versionName = "2.7.1"
 
         testInstrumentationRunner = "androidx.test.runner.AndroidJUnitRunner"
     }

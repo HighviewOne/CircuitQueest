@@ -4,7 +4,6 @@ import androidx.compose.animation.core.Animatable
 import androidx.compose.animation.core.tween
 import androidx.compose.foundation.background
 import androidx.compose.foundation.border
-import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
@@ -12,8 +11,11 @@ import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
+import androidx.compose.foundation.layout.heightIn
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
+import androidx.compose.foundation.selection.selectable
+import androidx.compose.foundation.selection.selectableGroup
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.foundation.text.BasicTextField
 import androidx.compose.foundation.text.KeyboardActions
@@ -28,6 +30,7 @@ import androidx.compose.runtime.mutableIntStateOf
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.rememberCoroutineScope
+import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
@@ -35,6 +38,11 @@ import androidx.compose.ui.draw.clip
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.SolidColor
 import androidx.compose.ui.graphics.graphicsLayer
+import androidx.compose.ui.semantics.Role
+import androidx.compose.ui.semantics.clearAndSetSemantics
+import androidx.compose.ui.semantics.contentDescription
+import androidx.compose.ui.semantics.semantics
+import androidx.compose.ui.semantics.stateDescription
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.input.ImeAction
 import androidx.compose.ui.text.input.KeyboardType
@@ -68,12 +76,16 @@ fun MultipleChoiceQuestion(
     modifier: Modifier = Modifier
 ) {
     val pal = LocalCqPalette.current
-    var selectedIndex by remember { mutableIntStateOf(-1) }
+    // Saveable, so rotating the phone doesn't clear the choice.
+    var selectedIndex by rememberSaveable { mutableIntStateOf(-1) }
 
     Column(modifier = modifier.fillMaxWidth(), verticalArrangement = Arrangement.spacedBy(Spacing.s12)) {
         QuestionCard(questionNumber = questionNumber, questionText = questionText)
 
-        Column(verticalArrangement = Arrangement.spacedBy(Spacing.s8)) {
+        Column(
+            modifier = Modifier.selectableGroup(),
+            verticalArrangement = Arrangement.spacedBy(Spacing.s8)
+        ) {
             options.forEachIndexed { index, option ->
                 OptionCard(
                     letter = ('A' + index).toString(),
@@ -89,7 +101,7 @@ fun MultipleChoiceQuestion(
             Button(
                 onClick = { if (selectedIndex >= 0) onAnswer(selectedIndex) },
                 enabled = selectedIndex >= 0,
-                modifier = Modifier.fillMaxWidth().height(52.dp),
+                modifier = Modifier.fillMaxWidth().heightIn(min = 52.dp),
                 shape = RoundedCornerShape(Radius.md),
                 colors = ButtonDefaults.buttonColors(
                     containerColor = CqBlue,
@@ -173,7 +185,16 @@ private fun OptionCard(
             .clip(shape)
             .background(cardBg)
             .border(1.dp, cardBorder, shape)
-            .clickable(enabled = !isSubmitted, onClick = onClick)
+            .selectable(
+                selected = state == OptionState.SELECTED || state == OptionState.WRONG,
+                enabled = !isSubmitted,
+                role = Role.RadioButton,
+                onClick = onClick
+            )
+            .semantics {
+                if (state == OptionState.CORRECT) stateDescription = "Correct answer"
+                if (state == OptionState.WRONG) stateDescription = "Your answer, incorrect"
+            }
             .padding(horizontal = Spacing.s12, vertical = Spacing.s12),
         verticalAlignment = Alignment.CenterVertically,
         horizontalArrangement = Arrangement.spacedBy(Spacing.s12)
@@ -187,7 +208,13 @@ private fun OptionCard(
             contentAlignment = Alignment.Center
         ) {
             Text(
-                text = letter,
+                // A mark as well as a color, so right and wrong don't depend on color vision
+                text = when (state) {
+                    OptionState.CORRECT -> "✓"
+                    OptionState.WRONG -> "✗"
+                    else -> letter
+                },
+                modifier = Modifier.clearAndSetSemantics {},
                 fontFamily = JetBrainsMono,
                 fontWeight = FontWeight.Bold,
                 fontSize = 13.sp,
@@ -226,7 +253,7 @@ fun NumericInputQuestion(
     modifier: Modifier = Modifier
 ) {
     val pal = LocalCqPalette.current
-    var inputText by remember { mutableStateOf("") }
+    var inputText by rememberSaveable { mutableStateOf("") }
 
     Column(modifier = modifier.fillMaxWidth(), verticalArrangement = Arrangement.spacedBy(Spacing.s12)) {
         QuestionCard(questionNumber = questionNumber, questionText = questionText)
@@ -235,7 +262,7 @@ fun NumericInputQuestion(
         Box(
             modifier = Modifier
                 .fillMaxWidth()
-                .height(72.dp)
+                .heightIn(min = 72.dp)
                 .clip(fieldShape)
                 .background(pal.surface)
                 .border(
@@ -277,7 +304,11 @@ fun NumericInputQuestion(
                         singleLine = true,
                         cursorBrush = SolidColor(CqText),
                         enabled = !isSubmitted,
-                        modifier = Modifier.fillMaxWidth()
+                        modifier = Modifier
+                            .fillMaxWidth()
+                            .semantics {
+                                contentDescription = if (unit.isEmpty()) "Your answer" else "Your answer in $unit"
+                            }
                     )
                 }
                 if (unit.isNotEmpty()) {
@@ -294,7 +325,7 @@ fun NumericInputQuestion(
             Button(
                 onClick = { if (inputText.isNotBlank()) onAnswer(parseNumericAnswer(inputText)) },
                 enabled = inputText.isNotBlank(),
-                modifier = Modifier.fillMaxWidth().height(52.dp),
+                modifier = Modifier.fillMaxWidth().heightIn(min = 52.dp),
                 shape = RoundedCornerShape(Radius.md),
                 colors = ButtonDefaults.buttonColors(
                     containerColor = CqBlue,
@@ -384,7 +415,7 @@ fun AnswerFeedback(
             Spacer(modifier = Modifier.height(Spacing.s4))
             Button(
                 onClick = onNext,
-                modifier = Modifier.fillMaxWidth().height(48.dp),
+                modifier = Modifier.fillMaxWidth().heightIn(min = 48.dp),
                 shape = RoundedCornerShape(Radius.md),
                 colors = ButtonDefaults.buttonColors(
                     containerColor = color, contentColor = pal.bg

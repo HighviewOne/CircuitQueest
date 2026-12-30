@@ -38,9 +38,9 @@ object AcCircuitsContent {
                 ),
                 LessonSection(
                     heading = "RMS Values",
-                    content = "The Root Mean Square (RMS) value is the effective DC-equivalent value of an AC signal. It tells you how much power the AC signal delivers compared to DC.\n\nWhen someone says \"120V AC\" or \"230V AC\", they mean the RMS value. The peak voltage is actually higher by a factor of \u221A2.\n\nFor example, 120V RMS has a peak of about 170V.",
+                    content = "The Root Mean Square (RMS) value is the effective DC-equivalent value of an AC signal. It tells you how much power the AC signal delivers compared to DC.\n\nWhen someone says \"120V AC\" or \"230V AC\", they mean the RMS value. The peak voltage is actually higher by a factor of \u221A2.\n\nFor example, 120V RMS has a peak of about 170V.\n\nThe \u221A2 factor only applies to a pure sine wave. Other shapes have their own: a square wave's RMS equals its peak, and a triangle wave's is V_peak / \u221A3.",
                     formula = "V_rms = V_peak / \u221A2\nI_rms = I_peak / \u221A2",
-                    keyPoint = "RMS = Peak / \u221A2 \u2248 Peak \u00D7 0.707"
+                    keyPoint = "Sine wave: RMS = Peak / \u221A2 \u2248 Peak \u00D7 0.707"
                 ),
                 LessonSection(
                     heading = "Capacitive Reactance",
@@ -62,9 +62,9 @@ object AcCircuitsContent {
                 ),
                 LessonSection(
                     heading = "RLC Resonance",
-                    content = "Resonance occurs when inductive reactance equals capacitive reactance (X_L = X_C). At resonance:\n\n\u2022 Impedance is at its minimum (Z = R)\n\u2022 Current is at its maximum\n\u2022 The circuit is purely resistive\n\nResonant circuits are used in radio tuners, filters, and oscillators. By choosing L and C values, you can tune to a specific frequency.",
+                    content = "Resonance occurs when inductive reactance equals capacitive reactance (X_L = X_C). In a series RLC circuit at resonance:\n\n\u2022 Impedance is at its minimum (Z = R)\n\u2022 Current is at its maximum\n\u2022 The circuit is purely resistive\n\nA parallel LC circuit does the opposite: at resonance its impedance is at its maximum, so it draws the least current from the source.\n\nResonant circuits are used in radio tuners, filters, and oscillators. By choosing L and C values, you can tune to a specific frequency.",
                     formula = "f\u2080 = 1 / (2\u03C0\u221A(LC))",
-                    keyPoint = "At resonance: X_L = X_C, impedance is minimum, current is maximum"
+                    keyPoint = "Series resonance: X_L = X_C, impedance is minimum, current is maximum"
                 )
             )
         ),
@@ -97,7 +97,7 @@ object AcCircuitsContent {
                 ),
                 Question.MultipleChoice(
                     id = "ac_mc3",
-                    questionText = "In an AC circuit, an inductor causes the current to:",
+                    questionText = "In an AC circuit, an ideal inductor causes the current to:",
                     options = listOf(
                         "Lead the voltage by 90\u00B0",
                         "Lag the voltage by 90\u00B0",
@@ -109,7 +109,7 @@ object AcCircuitsContent {
                 ),
                 Question.MultipleChoice(
                     id = "ac_mc4",
-                    questionText = "In a capacitor, how does the current relate to the voltage?",
+                    questionText = "In an ideal capacitor, how does the AC current relate to the voltage?",
                     options = listOf(
                         "It lags the voltage by 90°",
                         "It leads the voltage by 90°",
@@ -125,9 +125,9 @@ object AcCircuitsContent {
                     val vp = peakVoltages.pick(r)
                     val vrms = vp / sqrt(2.0)
                     Numeric(
-                        text = "An AC signal has a peak voltage of ${fmt(vp)}V. What is its RMS voltage? Round to 1 decimal place.",
+                        text = "A sine wave has a peak voltage of ${fmt(vp)}V. What is its RMS voltage? Round to 1 decimal place.",
                         answer = vrms, unit = "V", decimals = 1,
-                        explanation = "V_rms = V_peak / √2 = ${fmt(vp)} / 1.414 ≈ ${fmt(vrms, 1)}V"
+                        explanation = "V_rms = V_peak / √2 = ${fmt(vp)} / 1.4142 ≈ ${fmt(vrms, 1)}V"
                     )
                 },
                 generator("ac_ni2") { r ->

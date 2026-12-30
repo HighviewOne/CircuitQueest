@@ -48,7 +48,7 @@ object KirchhoffsContent {
                 ),
                 LessonSection(
                     heading = "Kirchhoff's Voltage Law (KVL)",
-                    content = "KVL states that the sum of all voltage changes around any closed loop in a circuit equals zero. This means the energy supplied by sources equals the energy consumed by resistors.\n\nThink of it like hiking a mountain trail that forms a loop - your net elevation change when you return to the start is always zero.",
+                    content = "KVL states that the sum of all voltage changes around any closed loop in a circuit equals zero. This is conservation of energy: a charge that travels all the way around a loop gains as much energy as it gives up.\n\nThink of it like hiking a mountain trail that forms a loop - your net elevation change when you return to the start is always zero.",
                     formula = "\u03A3 V_loop = 0",
                     keyPoint = "Sum of voltages around any closed loop = 0"
                 ),
@@ -60,7 +60,7 @@ object KirchhoffsContent {
                 ),
                 LessonSection(
                     heading = "Combining KCL and KVL",
-                    content = "Complex circuits often require both laws:\n\u2022 Use KCL at nodes to relate branch currents\n\u2022 Use KVL around loops to create equations\n\u2022 Solve the system of equations simultaneously\n\nThis method works for ANY circuit, no matter how complex. It's the ultimate tool in your circuit analysis arsenal!",
+                    content = "Complex circuits often require both laws:\n\u2022 Use KCL at nodes to relate branch currents\n\u2022 Use KVL around loops to create equations\n\u2022 Solve the system of equations simultaneously\n\nThis method works for any lumped circuit, no matter how complex: one that is small compared with the signal's wavelength and has no changing magnetic field cutting through its loops. At very high frequencies you need transmission-line theory instead.",
                     keyPoint = "KCL + KVL together can solve any linear circuit"
                 )
             )

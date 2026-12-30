@@ -1,19 +1,24 @@
 package com.circuitqueest.app.ui.components
 
+import androidx.compose.runtime.mutableStateOf
+import androidx.compose.ui.test.assert
 import androidx.compose.ui.test.assertIsDisplayed
 import androidx.compose.ui.test.assertIsEnabled
 import androidx.compose.ui.test.assertIsNotEnabled
+import androidx.compose.ui.test.assertIsSelected
 import androidx.compose.ui.test.hasSetTextAction
+import androidx.compose.ui.test.hasStateDescription
+import androidx.compose.ui.test.junit4.StateRestorationTester
 import androidx.compose.ui.test.junit4.createComposeRule
 import androidx.compose.ui.test.onNodeWithText
 import androidx.compose.ui.test.performClick
 import androidx.compose.ui.test.performTextInput
 import androidx.test.ext.junit.runners.AndroidJUnit4
 import com.circuitqueest.app.ui.theme.CqBlue
+import kotlin.test.assertEquals
 import org.junit.Rule
 import org.junit.Test
 import org.junit.runner.RunWith
-import kotlin.test.assertEquals
 
 @RunWith(AndroidJUnit4::class)
 class ComponentsTest {
@@ -112,6 +117,67 @@ class ComponentsTest {
         composeTestRule.onNodeWithText("Submit Answer").assertIsEnabled().performClick()
 
         composeTestRule.runOnIdle { assertEquals(1, answered) }
+    }
+
+    @Test
+    fun selectedOption_survivesRecreation() {
+        val tester = StateRestorationTester(composeTestRule)
+        tester.setContent {
+            MultipleChoiceQuestion(
+                questionText = "What does Ohm's Law state?",
+                options = listOf("V = I × R", "V = I / R"),
+                questionNumber = 1,
+                correctIndex = 0,
+                isSubmitted = false,
+                onAnswer = {}
+            )
+        }
+        composeTestRule.onNodeWithText("V = I / R").performClick()
+
+        tester.emulateSavedInstanceStateRestore()
+
+        composeTestRule.onNodeWithText("V = I / R").assertIsSelected()
+        composeTestRule.onNodeWithText("Submit Answer").assertIsEnabled()
+    }
+
+    @Test
+    fun typedAnswer_survivesRecreation() {
+        val tester = StateRestorationTester(composeTestRule)
+        tester.setContent {
+            NumericInputQuestion(
+                questionText = "Current in amps?",
+                unit = "A",
+                questionNumber = 1,
+                isSubmitted = false,
+                onAnswer = {}
+            )
+        }
+        composeTestRule.onNode(hasSetTextAction()).performTextInput("0.5")
+
+        tester.emulateSavedInstanceStateRestore()
+
+        composeTestRule.onNodeWithText("0.5").assertIsDisplayed()
+        composeTestRule.onNodeWithText("Submit Answer").assertIsEnabled()
+    }
+
+    @Test
+    fun submittedOptions_sayWhichIsRightWithoutColor() {
+        val submitted = mutableStateOf(false)
+        composeTestRule.setContent {
+            MultipleChoiceQuestion(
+                questionText = "What does Ohm's Law state?",
+                options = listOf("V = I × R", "V = I / R"),
+                questionNumber = 1,
+                correctIndex = 0,
+                isSubmitted = submitted.value,
+                onAnswer = { submitted.value = true }
+            )
+        }
+        composeTestRule.onNodeWithText("V = I / R").performClick()
+        composeTestRule.onNodeWithText("Submit Answer").performClick()
+
+        composeTestRule.onNodeWithText("V = I × R").assert(hasStateDescription("Correct answer"))
+        composeTestRule.onNodeWithText("V = I / R").assert(hasStateDescription("Your answer, incorrect"))
     }
 
     @Test
