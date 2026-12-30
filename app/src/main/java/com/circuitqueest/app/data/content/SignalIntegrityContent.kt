@@ -33,7 +33,7 @@ object SignalIntegrityContent {
             sections = listOf(
                 LessonSection(
                     heading = "Why Signal Integrity Matters",
-                    content = "As digital circuits run faster and traces get longer, signals don't just travel cleanly from A to B. They encounter reflections, crosstalk, ringing, and noise that can corrupt data.\n\nAt 100MHz, a signal's rise time is about 1ns. In that time, the signal travels ~15cm in a PCB trace. Any trace longer than ~1.5cm (\u03BB/10) must be treated as a transmission line.\n\nSignal integrity (SI) analysis ensures reliable data transmission at high speeds.",
+                    content = "As digital circuits run faster and traces get longer, signals don't just travel cleanly from A to B. They encounter reflections, crosstalk, ringing, and noise that can corrupt data.\n\nAt 100MHz, a signal's rise time is about 1ns. In that time, the signal travels ~15cm in a PCB trace. A conservative rule: treat any trace longer than about 1/10 of that distance (~1.5cm) as a transmission line.\n\nSignal integrity (SI) analysis ensures reliable data transmission at high speeds.",
                     keyPoint = "Faster signals = more SI problems; treat traces as transmission lines"
                 ),
                 LessonSection(
@@ -55,7 +55,7 @@ object SignalIntegrityContent {
                 ),
                 LessonSection(
                     heading = "EMC: Emissions and Immunity",
-                    content = "Electromagnetic Compatibility (EMC) ensures devices don't emit excessive interference and can tolerate interference from others.\n\n\u2022 Conducted emissions: noise coupled through power cables and I/O lines\n\u2022 Radiated emissions: noise radiated as electromagnetic waves from traces and cables\n\nEvery current loop is an antenna. The radiated power is proportional to loop area and frequency squared. Reducing loop area is the single most effective EMC technique.\n\nAll electronic products must pass EMC testing (FCC in the US, CE in Europe) before sale.",
+                    content = "Electromagnetic Compatibility (EMC) ensures devices don't emit excessive interference and can tolerate interference from others.\n\n\u2022 Conducted emissions: noise coupled through power cables and I/O lines\n\u2022 Radiated emissions: noise radiated as electromagnetic waves from traces and cables\n\nEvery current loop is an antenna. The radiated field strength is proportional to loop area and to frequency squared. Reducing loop area is the single most effective EMC technique.\n\nAll electronic products must pass EMC testing (FCC in the US, CE in Europe) before sale.",
                     formula = "E \u221D f\u00B2 \u00D7 I \u00D7 A (loop area)",
                     keyPoint = "Minimize current loop area \u2014 the #1 EMC rule"
                 ),
