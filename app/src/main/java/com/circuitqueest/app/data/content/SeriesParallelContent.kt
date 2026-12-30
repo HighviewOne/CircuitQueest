@@ -44,7 +44,7 @@ object SeriesParallelContent {
                 ),
                 LessonSection(
                     heading = "Parallel Circuits",
-                    content = "In a parallel circuit, components are connected across the same two nodes, providing multiple paths for current. Each branch has the same voltage across it. If one branch fails, the others continue to operate - like modern home wiring!",
+                    content = "In a parallel circuit, components are connected across the same two nodes, providing multiple paths for current. Each branch has the same voltage across it. If one branch fails open, the others continue to operate - like modern home wiring! (A short circuit is different: it shorts every branch, which is why homes have breakers.)",
                     keyPoint = "Parallel: Multiple paths, same voltage everywhere"
                 ),
                 LessonSection(
@@ -102,7 +102,7 @@ object SeriesParallelContent {
                 ),
                 Question.MultipleChoice(
                     id = "sp_mc4",
-                    questionText = "Two bulbs are wired in parallel across a battery. One burns out (becomes an open circuit). What happens to the other bulb?",
+                    questionText = "Two bulbs are wired in parallel across an ideal battery. One burns out (becomes an open circuit). What happens to the other bulb?",
                     options = listOf(
                         "It stays lit at the same brightness",
                         "It goes out",
@@ -110,7 +110,7 @@ object SeriesParallelContent {
                         "It gets dimmer"
                     ),
                     correctIndex = 0,
-                    explanation = "Each parallel branch has the full battery voltage across it on its own path, so the other bulb is unaffected (with an ideal battery). In series, both would go out."
+                    explanation = "Each parallel branch has the full battery voltage across it on its own path, so the other bulb is unaffected. (A real battery's voltage would rise very slightly.) In series, both would go out."
                 )
             ),
             generators = listOf(
@@ -119,7 +119,7 @@ object SeriesParallelContent {
                     Numeric(
                         text = "Three resistors of ${fmt(a)}Ω, ${fmt(b)}Ω, and ${fmt(c)}Ω are connected in series. " +
                             "What is the total resistance in Ohms?",
-                        answer = a + b + c, unit = "Ω",
+                        answer = a + b + c, unit = "Ω", exact = true,
                         explanation = "In series, resistances add: R_total = ${fmt(a)} + ${fmt(b)} + ${fmt(c)} = ${fmt(a + b + c)}Ω"
                     )
                 },

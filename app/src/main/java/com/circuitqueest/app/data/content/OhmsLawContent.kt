@@ -29,7 +29,7 @@ object OhmsLawContent {
             sections = listOf(
                 LessonSection(
                     heading = "What is Ohm's Law?",
-                    content = "Ohm's Law is the fundamental relationship between voltage, current, and resistance in electrical circuits. Discovered by Georg Simon Ohm in 1827, this law states that the current through a conductor is directly proportional to the voltage across it and inversely proportional to the resistance.",
+                    content = "Ohm's Law is the fundamental relationship between voltage, current, and resistance in electrical circuits. Discovered by Georg Simon Ohm in 1827, this law states that the current through a conductor is directly proportional to the voltage across it and inversely proportional to the resistance. It holds for materials whose resistance stays constant, such as a resistor at a steady temperature. Diodes and hot lamp filaments don't follow it.",
                     formula = "V = I × R",
                     keyPoint = "Voltage (V) = Current (I) × Resistance (R)"
                 ),

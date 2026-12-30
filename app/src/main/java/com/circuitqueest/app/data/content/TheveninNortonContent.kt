@@ -32,7 +32,7 @@ object TheveninNortonContent {
                 ),
                 LessonSection(
                     heading = "Th\u00E9venin's Theorem",
-                    content = "Th\u00E9venin's theorem states that any linear circuit can be replaced by a single voltage source (V_th) in series with a single resistance (R_th).\n\nTo find the Th\u00E9venin equivalent:\n1. V_th = open-circuit voltage across the terminals (remove the load)\n2. R_th = resistance seen from the terminals with all independent sources turned off (voltage sources \u2192 short, current sources \u2192 open)\n\nDependent sources stay on, because they are controlled by the circuit itself. If there are any, you can't just combine resistors: turn off the independent sources, apply a test voltage at the terminals, and use R_th = V_test / I_test.",
+                    content = "Th\u00E9venin's theorem states that any linear circuit can be replaced by a single voltage source (V_th) in series with a single resistance (R_th).\n\nTo find the Th\u00E9venin equivalent:\n1. V_th = open-circuit voltage across the terminals (remove the load)\n2. R_th = resistance seen from the terminals with all independent sources turned off (voltage sources \u2192 short, current sources \u2192 open)\n\nDependent sources stay on, because they are controlled by the circuit itself. If there are any, you can't just combine resistors: turn off the independent sources, apply a test voltage at the terminals, and use R_th = V_test / I_test.\n\nThe same steps work for AC circuits with capacitors and inductors, but R_th becomes a complex impedance, Z_th.",
                     formula = "V_th = V_open-circuit\nR_th = V_oc / I_sc",
                     keyPoint = "Th\u00E9venin = voltage source + series resistance"
                 ),
@@ -50,7 +50,7 @@ object TheveninNortonContent {
                 ),
                 LessonSection(
                     heading = "Maximum Power Transfer",
-                    content = "An important application of Th\u00E9venin's theorem is determining the load that extracts maximum power from a source.\n\nMaximum power is delivered to the load when the load resistance equals the Th\u00E9venin resistance. This principle is critical in RF, communications, and antenna design. (Audio power amps are different: they use a very low output impedance to drive the speaker efficiently.)\n\nThe maximum power delivered is P_max = V_th\u00B2 / (4 \u00D7 R_th).",
+                    content = "An important application of Th\u00E9venin's theorem is determining the load that extracts maximum power from a source.\n\nMaximum power is delivered to the load when the load resistance equals the Th\u00E9venin resistance. This principle is critical in RF, communications, and antenna design. (Audio power amps are different: they use a very low output impedance to drive the speaker efficiently.) In AC circuits the load must be the complex conjugate of the source impedance.\n\nThe maximum power delivered is P_max = V_th\u00B2 / (4 \u00D7 R_th).",
                     formula = "R_load = R_th (for max power)\nP_max = V_th\u00B2 / (4R_th)",
                     keyPoint = "Match load resistance to source resistance for maximum power transfer"
                 ),
@@ -131,7 +131,7 @@ object TheveninNortonContent {
                     Numeric(
                         text = "A Thévenin circuit has V_th = ${fmt(v)}V and R_th = ${fmt(res)}Ω. What load resistance " +
                             "(in Ω) maximizes power transfer?",
-                        answer = res, unit = "Ω", decimals = 1,
+                        answer = res, unit = "Ω", decimals = 1, exact = true,
                         explanation = "Maximum power transfer occurs when R_load = R_th = ${fmt(res)}Ω. The source voltage doesn't matter."
                     )
                 },

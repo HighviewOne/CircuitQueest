@@ -47,13 +47,13 @@ object CapacitorsInductorsContent {
                 ),
                 LessonSection(
                     heading = "RC Time Constants",
-                    content = "When a capacitor charges or discharges through a resistor, the time constant \u03C4 (tau) determines how quickly the voltage changes.\n\nAfter one time constant, the capacitor reaches about 63.2% of its final value. After 5\u03C4, it's considered fully charged (>99%).\n\n\u2022 Charging: V(t) = V_source \u00D7 (1 - e^(-t/\u03C4))\n\u2022 Discharging: V(t) = V\u2080 \u00D7 e^(-t/\u03C4)",
+                    content = "When a capacitor charges or discharges through a resistor, the time constant \u03C4 (tau) determines how quickly the voltage changes.\n\nAfter one time constant, the voltage has made about 63.2% of its total change: a charging capacitor reaches 63.2% of the source voltage, and a discharging one is down to 36.8% of its starting voltage. After 5\u03C4 the change is over 99% complete.\n\n\u2022 Charging: V(t) = V_source \u00D7 (1 - e^(-t/\u03C4))\n\u2022 Discharging: V(t) = V\u2080 \u00D7 e^(-t/\u03C4)",
                     formula = "\u03C4 = R \u00D7 C",
                     keyPoint = "One time constant = 63.2% of the way to final value"
                 ),
                 LessonSection(
                     heading = "RL Time Constants",
-                    content = "Inductors paired with resistors also have a time constant. In an RL circuit, the time constant determines how quickly current rises or falls.\n\nThe behavior mirrors RC circuits: after one \u03C4 the current reaches 63.2% of its final value.\n\n\u2022 Current rise: I(t) = (V/R) \u00D7 (1 - e^(-t/\u03C4))\n\u2022 Current decay: I(t) = I\u2080 \u00D7 e^(-t/\u03C4)",
+                    content = "Inductors paired with resistors also have a time constant. In an RL circuit, the time constant determines how quickly current rises or falls.\n\nThe behavior mirrors RC circuits: after one \u03C4 a rising current reaches 63.2% of its final value, and a decaying one is down to 36.8% of its starting value.\n\n\u2022 Current rise: I(t) = (V/R) \u00D7 (1 - e^(-t/\u03C4))\n\u2022 Current decay: I(t) = I\u2080 \u00D7 e^(-t/\u03C4)",
                     formula = "\u03C4 = L / R",
                     keyPoint = "RC: \u03C4 = RC (seconds) | RL: \u03C4 = L/R (seconds)"
                 ),
