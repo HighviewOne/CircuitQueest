@@ -31,6 +31,7 @@ All 42 lessons were reviewed, and these were wrong or misleading:
 - **TalkBack:** answer options announce whether they're selected, right or wrong; the Blueprint switch, category headers and text fields are labeled.
 - Right and wrong answers are marked ✓ and ✗, not only by color.
 - Bigger touch targets on the quest map, and layouts that grow with large font sizes.
+- The answer explanation no longer has the options showing through behind it.
 
 ---
 

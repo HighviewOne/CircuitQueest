@@ -331,7 +331,8 @@ private fun StatCard(
             .heightIn(min = 80.dp)
             .clip(shape)
             .background(bgColor)
-            .border(1.dp, borderColor, shape),
+            .border(1.dp, borderColor, shape)
+            .padding(horizontal = Spacing.s4, vertical = Spacing.s8),
         contentAlignment = Alignment.Center
     ) {
         Column(horizontalAlignment = Alignment.CenterHorizontally) {
@@ -348,6 +349,7 @@ private fun StatCard(
                 fontFamily = SpaceGrotesk,
                 fontWeight = FontWeight.Normal,
                 fontSize = 11.sp,
+                textAlign = TextAlign.Center,
                 color = CqTextDim
             )
         }
