@@ -34,7 +34,7 @@ object VlsiDesignContent {
                 ),
                 LessonSection(
                     heading = "CMOS Fabrication Process",
-                    content = "Modern chips use CMOS technology. The fabrication process involves:\n\n1. Wafer preparation: pure silicon crystal sliced into thin wafers\n2. Oxidation: grow SiO\u2082 insulating layer\n3. Photolithography: pattern transfer using UV light and photoresist\n4. Etching: remove unwanted material\n5. Ion implantation: dope regions to create N-type and P-type areas\n6. Metal deposition: create interconnect wires (copper, aluminum)\n7. Repeat for multiple layers\n\nProcess nodes (7nm, 5nm, 3nm) refer to the minimum feature size.",
+                    content = "Modern chips use CMOS technology. The fabrication process involves:\n\n1. Wafer preparation: pure silicon crystal sliced into thin wafers\n2. Oxidation: grow SiO\u2082 insulating layer\n3. Photolithography: pattern transfer using UV light and photoresist\n4. Etching: remove unwanted material\n5. Ion implantation: dope regions to create N-type and P-type areas\n6. Metal deposition: create interconnect wires (copper, aluminum)\n7. Repeat for multiple layers\n\nProcess nodes (7nm, 5nm, 3nm) are generation names; they once matched the gate length but no longer equal any physical dimension.",
                     keyPoint = "Photolithography patterns each layer; smaller nodes = more transistors"
                 ),
                 LessonSection(
@@ -69,7 +69,7 @@ object VlsiDesignContent {
                     questionText = "What does the process node (e.g., 5nm) primarily refer to?",
                     options = listOf(
                         "The chip's physical size",
-                        "The minimum feature size / transistor density indicator",
+                        "A process generation, roughly indicating transistor density",
                         "The number of metal layers",
                         "The operating voltage"
                     ),

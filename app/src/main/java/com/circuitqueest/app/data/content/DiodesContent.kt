@@ -49,7 +49,7 @@ object DiodesContent {
                 ),
                 LessonSection(
                     heading = "Half-Wave Rectifier",
-                    content = "A rectifier converts AC to DC. The simplest rectifier uses a single diode.\n\nDuring the positive half-cycle, the diode conducts and the load sees the input voltage (minus 0.7V). During the negative half-cycle, the diode blocks and the load sees 0V.\n\nThe result is pulsating DC \u2014 only the positive halves of the AC waveform pass through. This is inefficient since half the input power is wasted.",
+                    content = "A rectifier converts AC to DC. The simplest rectifier uses a single diode.\n\nDuring the positive half-cycle, the diode conducts and the load sees the input voltage (minus 0.7V). During the negative half-cycle, the diode blocks and the load sees 0V.\n\nThe result is pulsating DC \u2014 only the positive halves of the AC waveform pass through. The negative half-cycles go unused (the blocking diode draws no current, so that power is not lost as heat), which means a lower average output and more ripple.",
                     formula = "V_dc(avg) = V_peak / \u03C0",
                     keyPoint = "Half-wave: one diode, uses only positive half-cycles"
                 ),

@@ -47,7 +47,7 @@ object PowerElectronicsContent {
                 ),
                 LessonSection(
                     heading = "Boost Converter (Step-Up)",
-                    content = "A boost converter steps voltage up. It stores energy in an inductor during the switch ON time and releases it at a higher voltage during the switch OFF time.\n\nV_out = V_in / (1 \u2212 D)\n\nExample: 3.3V input, D = 0.34 \u2192 V_out \u2248 5V. This is how a phone can charge at 5V from a 3.7V lithium battery.\n\nThe trade-off: higher output voltage means lower output current (power is conserved).",
+                    content = "A boost converter steps voltage up. It stores energy in an inductor during the switch ON time and releases it at a higher voltage during the switch OFF time.\n\nV_out = V_in / (1 \u2212 D)\n\nExample: 3.3V input, D = 0.34 \u2192 V_out \u2248 5V. This is how a power bank supplies 5V USB from a 3.7V lithium cell.\n\nThe trade-off: higher output voltage means lower output current (power is conserved).",
                     formula = "V_out = V_in / (1 \u2212 D)",
                     keyPoint = "Boost: V_out > V_in; higher voltage = lower current"
                 ),

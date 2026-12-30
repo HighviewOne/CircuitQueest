@@ -46,7 +46,7 @@ object ElectricVehiclesContent {
                 ),
                 LessonSection(
                     heading = "EV Motors",
-                    content = "Two dominant motor types in EVs:\n\n1. Permanent Magnet Synchronous Motor (PMSM):\n\u2022 Uses rare-earth magnets (NdFeB) in the rotor\n\u2022 High efficiency (95%+) and power density\n\u2022 Used by most manufacturers (Tesla Model 3 rear, BMW, Hyundai)\n\n2. AC Induction Motor (IM):\n\u2022 No magnets \u2014 rotor current is induced\n\u2022 Slightly lower efficiency but lower cost and no rare-earth dependency\n\u2022 More robust at very high speeds\n\u2022 Used in Tesla Model S/X front motor\n\nMotors are rated by peak power (short burst) and continuous power (sustained). Torque is available from 0 RPM, enabling instant acceleration.",
+                    content = "Two dominant motor types in EVs:\n\n1. Permanent Magnet Synchronous Motor (PMSM):\n\u2022 Uses rare-earth magnets (NdFeB) in the rotor\n\u2022 High efficiency (95%+) and power density\n\u2022 Used by most manufacturers (Tesla Model 3 rear, BMW, Hyundai)\n\n2. AC Induction Motor (IM):\n\u2022 No magnets \u2014 rotor current is induced\n\u2022 Slightly lower efficiency but lower cost and no rare-earth dependency\n\u2022 More robust at very high speeds\n\u2022 Used in the front motor of AWD Tesla Model 3/Y\n\nMotors are rated by peak power (short burst) and continuous power (sustained). Torque is available from 0 RPM, enabling instant acceleration.",
                     formula = "Torque: T = K_t \u00D7 I_q\nPower: P = T \u00D7 \u03C9 = T \u00D7 2\u03C0n/60",
                     keyPoint = "PMSM: highest efficiency; Induction: no rare-earth magnets, lower cost"
                 ),

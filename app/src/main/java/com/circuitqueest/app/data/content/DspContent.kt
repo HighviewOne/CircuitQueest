@@ -44,7 +44,7 @@ object DspContent {
                     heading = "Quantization and Resolution",
                     content = "Quantization maps continuous amplitude values to discrete digital levels. An N-bit ADC has 2^N levels.\n\n\u2022 8-bit: 256 levels (low-fi audio, simple sensors)\n\u2022 12-bit: 4,096 levels (typical MCU ADC)\n\u2022 16-bit: 65,536 levels (CD audio quality)\n\u2022 24-bit: 16.7 million levels (professional audio)\n\nQuantization introduces quantization noise \u2014 the difference between the true value and the rounded value. The Signal-to-Quantization-Noise Ratio (SQNR) improves by ~6 dB per additional bit.\n\nDynamic range = 6.02\u00D7N + 1.76 dB for an ideal N-bit converter.",
                     formula = "Levels = 2^N\nSQNR \u2248 6.02N + 1.76 dB\nLSB = V_ref / 2^N",
-                    keyPoint = "Each additional bit adds ~6 dB of dynamic range; 16-bit gives ~96 dB"
+                    keyPoint = "Each additional bit adds ~6 dB of dynamic range; 16-bit gives ~98 dB"
                 ),
                 LessonSection(
                     heading = "The Discrete Fourier Transform (DFT/FFT)",

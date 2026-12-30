@@ -29,7 +29,7 @@ object CommunicationSystemsContent {
             sections = listOf(
                 LessonSection(
                     heading = "Why Modulation?",
-                    content = "To transmit information wirelessly, we need to encode it onto a high-frequency carrier wave. This process is called modulation.\n\nWhy not transmit the signal directly?\n\u2022 Audio frequencies (20Hz\u201320kHz) would need impractically large antennas (\u03BB at 1kHz \u2248 300km)\n\u2022 Multiple stations would interfere without distinct carrier frequencies\n\u2022 Higher frequencies propagate better and allow smaller antennas\n\nModulation maps information onto the amplitude, frequency, or phase of a carrier.",
+                    content = "To transmit information wirelessly, we need to encode it onto a high-frequency carrier wave. This process is called modulation.\n\nWhy not transmit the signal directly?\n\u2022 Audio frequencies (20Hz\u201320kHz) would need impractically large antennas (\u03BB at 1kHz \u2248 300km)\n\u2022 Multiple stations would interfere without distinct carrier frequencies\n\u2022 Higher carrier frequencies allow smaller antennas and offer more bandwidth\n\nModulation maps information onto the amplitude, frequency, or phase of a carrier.",
                     keyPoint = "Modulation shifts signals to higher frequencies for practical transmission"
                 ),
                 LessonSection(
@@ -47,7 +47,7 @@ object CommunicationSystemsContent {
                 LessonSection(
                     heading = "Signal-to-Noise Ratio (SNR)",
                     content = "SNR measures signal quality \u2014 how much stronger the desired signal is compared to background noise.\n\nSNR is usually expressed in decibels:\nSNR(dB) = 10 \u00D7 log\u2081\u2080(P_signal / P_noise)\n\n\u2022 SNR > 30dB: excellent quality\n\u2022 SNR 20\u201330dB: good for voice\n\u2022 SNR < 10dB: noisy, errors likely\n\nShannon's theorem gives the maximum data rate for a given SNR and bandwidth.",
-                    formula = "SNR(dB) = 10 log\u2081\u2080(P_s / P_n)\nC = BW \u00D7 log\u2082(1 + SNR)",
+                    formula = "SNR(dB) = 10 log\u2081\u2080(P_s / P_n)\nC = BW \u00D7 log\u2082(1 + SNR) (SNR as a ratio, not dB)",
                     keyPoint = "Shannon's limit: max bit rate = BW \u00D7 log\u2082(1 + SNR)"
                 ),
                 LessonSection(

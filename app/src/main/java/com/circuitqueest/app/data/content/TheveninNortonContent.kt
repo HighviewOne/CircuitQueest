@@ -32,7 +32,7 @@ object TheveninNortonContent {
                 ),
                 LessonSection(
                     heading = "Th\u00E9venin's Theorem",
-                    content = "Th\u00E9venin's theorem states that any linear circuit can be replaced by a single voltage source (V_th) in series with a single resistance (R_th).\n\nTo find the Th\u00E9venin equivalent:\n1. V_th = open-circuit voltage across the terminals (remove the load)\n2. R_th = resistance seen from the terminals with all independent sources turned off (voltage sources \u2192 short, current sources \u2192 open)",
+                    content = "Th\u00E9venin's theorem states that any linear circuit can be replaced by a single voltage source (V_th) in series with a single resistance (R_th).\n\nTo find the Th\u00E9venin equivalent:\n1. V_th = open-circuit voltage across the terminals (remove the load)\n2. R_th = resistance seen from the terminals with all independent sources turned off (voltage sources \u2192 short, current sources \u2192 open)\n\nDependent sources stay on, because they are controlled by the circuit itself. If there are any, you can't just combine resistors: turn off the independent sources, apply a test voltage at the terminals, and use R_th = V_test / I_test.",
                     formula = "V_th = V_open-circuit\nR_th = V_oc / I_sc",
                     keyPoint = "Th\u00E9venin = voltage source + series resistance"
                 ),
@@ -50,14 +50,14 @@ object TheveninNortonContent {
                 ),
                 LessonSection(
                     heading = "Maximum Power Transfer",
-                    content = "An important application of Th\u00E9venin's theorem is determining the load that extracts maximum power from a source.\n\nMaximum power is delivered to the load when the load resistance equals the Th\u00E9venin resistance. This principle is critical in audio systems, communications, and antenna design.\n\nThe maximum power delivered is P_max = V_th\u00B2 / (4 \u00D7 R_th).",
+                    content = "An important application of Th\u00E9venin's theorem is determining the load that extracts maximum power from a source.\n\nMaximum power is delivered to the load when the load resistance equals the Th\u00E9venin resistance. This principle is critical in RF, communications, and antenna design. (Audio power amps are different: they use a very low output impedance to drive the speaker efficiently.)\n\nThe maximum power delivered is P_max = V_th\u00B2 / (4 \u00D7 R_th).",
                     formula = "R_load = R_th (for max power)\nP_max = V_th\u00B2 / (4R_th)",
                     keyPoint = "Match load resistance to source resistance for maximum power transfer"
                 ),
                 LessonSection(
                     heading = "Practical Example",
                     content = "Consider a circuit with a 12V source, a 4\u03A9 resistor in series, and a 6\u03A9 resistor in parallel with the output terminals:\n\n1. V_th: Use voltage divider \u2192 V_th = 12 \u00D7 6/(4+6) = 7.2V\n2. R_th: Turn off the 12V source (short it) \u2192 R_th = 4\u03A9 \u2016 6\u03A9 = 2.4\u03A9\n\nNow any load analysis uses just V_th = 7.2V and R_th = 2.4\u03A9.",
-                    keyPoint = "Practice: find V_th by open-circuit, R_th by deactivating sources"
+                    keyPoint = "Practice: find V_th by open-circuit, R_th by turning off independent sources"
                 )
             )
         ),

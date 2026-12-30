@@ -46,7 +46,7 @@ object AudioElectronicsContent {
                 LessonSection(
                     heading = "Digital-to-Analog Converters (DACs)",
                     content = "The DAC is crucial for audio quality. It converts digital samples back to a continuous analog waveform.\n\nDAC architectures:\n\u2022 R-2R ladder: simple resistor network, good linearity\n\u2022 Delta-sigma (\u0394\u03A3): oversamples and noise-shapes for very high resolution. Used in most modern audio DACs.\n\nKey specifications:\n\u2022 Resolution: 16-bit (CD), 24-bit (hi-res audio), 32-bit (studio)\n\u2022 Sample rate: 44.1/48 kHz (standard), 96/192 kHz (hi-res)\n\u2022 THD+N: Total Harmonic Distortion + Noise, lower is better (<0.001% for good DACs)\n\u2022 DNR: Dynamic Range, higher is better (>110 dB for good DACs)\n\nA reconstruction filter (low-pass) smooths the staircase output into a clean analog waveform.",
-                    formula = "DNR \u2248 6.02\u00D7N + 1.76 dB\n16-bit: ~96 dB, 24-bit: ~144 dB",
+                    formula = "DNR \u2248 6.02\u00D7N + 1.76 dB\n16-bit: ~98 dB, 24-bit: ~146 dB (ideal)",
                     keyPoint = "Delta-sigma DACs dominate audio; 24-bit/96kHz is hi-res standard"
                 ),
                 LessonSection(

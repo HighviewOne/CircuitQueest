@@ -48,7 +48,7 @@ object TransformersContent {
                 ),
                 LessonSection(
                     heading = "Impedance Matching",
-                    content = "A transformer can transform impedance as well as voltage and current. The impedance seen looking into the primary is related to the load impedance on the secondary by the square of the turns ratio.\n\nThis is crucial in audio systems and RF circuits where maximum power transfer requires matching source and load impedances.\n\nExample: To match a 50\u03A9 source to an 800\u03A9 load, you need a turns ratio of \u221A(800/50) = 4:1.",
+                    content = "A transformer can transform impedance as well as voltage and current. The impedance seen looking into the primary is related to the load impedance on the secondary by the square of the turns ratio.\n\nThis is crucial in audio systems and RF circuits where maximum power transfer requires matching source and load impedances.\n\nExample: To match a 50\u03A9 source to an 800\u03A9 load, you need N_p/N_s = \u221A(50/800) = 1:4 (four times as many turns on the secondary).",
                     formula = "Z_primary = (N_p/N_s)\u00B2 \u00D7 Z_load",
                     keyPoint = "Impedance transforms by the square of the turns ratio"
                 ),

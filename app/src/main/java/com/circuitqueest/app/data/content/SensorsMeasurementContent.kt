@@ -44,7 +44,7 @@ object SensorsMeasurementContent {
                 LessonSection(
                     heading = "The Wheatstone Bridge",
                     content = "The Wheatstone bridge is a classic circuit for measuring small resistance changes with high precision. Four resistors form a diamond, with the sensor replacing one.\n\nWhen balanced (R1/R2 = R3/R4), the voltage difference across the bridge is zero. A small change in the sensor resistance unbalances the bridge, producing a proportional voltage.\n\nThis principle is used in strain gauges, pressure sensors, and precision temperature measurement.",
-                    formula = "V_out = V_s \u00D7 (R3/(R3+R4) \u2212 R2/(R1+R2))\nBalanced: R1\u00D7R4 = R2\u00D7R3",
+                    formula = "V_out = V_s \u00D7 (R4/(R3+R4) \u2212 R2/(R1+R2))\nBalanced: R1\u00D7R4 = R2\u00D7R3",
                     keyPoint = "Wheatstone bridge detects tiny resistance changes with high sensitivity"
                 ),
                 LessonSection(

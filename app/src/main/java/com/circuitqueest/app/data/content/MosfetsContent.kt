@@ -60,7 +60,7 @@ object MosfetsContent {
                 ),
                 LessonSection(
                     heading = "MOSFET vs. BJT",
-                    content = "Comparing the two transistor families:\n\n\u2022 Input: MOSFET is voltage-controlled (no gate current); BJT is current-controlled (needs base current)\n\u2022 Input impedance: MOSFET is extremely high (>10\u00B9\u03A9); BJT is moderate\n\u2022 Speed: MOSFETs switch faster in digital circuits\n\u2022 Power: CMOS uses less static power\n\u2022 Analog gain: BJTs often have higher transconductance for the same bias current\n\nMOSFETs dominate digital ICs; BJTs are still used where high transconductance matters (RF, precision analog).",
+                    content = "Comparing the two transistor families:\n\n\u2022 Input: MOSFET is voltage-controlled (no gate current); BJT is current-controlled (needs base current)\n\u2022 Input impedance: MOSFET is extremely high (>10\u00B9\u00B2\u03A9); BJT is moderate\n\u2022 Speed: MOSFETs switch faster in digital circuits\n\u2022 Power: CMOS uses less static power\n\u2022 Analog gain: BJTs often have higher transconductance for the same bias current\n\nMOSFETs dominate digital ICs; BJTs are still used where high transconductance matters (RF, precision analog).",
                     keyPoint = "MOSFETs dominate digital; BJTs still used in high-performance analog"
                 )
             )

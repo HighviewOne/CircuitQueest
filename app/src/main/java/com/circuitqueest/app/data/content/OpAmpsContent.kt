@@ -35,17 +35,17 @@ object OpAmpsContent {
             sections = listOf(
                 LessonSection(
                     heading = "The Ideal Op-Amp",
-                    content = "An operational amplifier (op-amp) is a high-gain voltage amplifier with differential inputs. The ideal op-amp has three key properties:\n\n\u2022 Infinite input impedance (no current flows into the inputs)\n\u2022 Zero output impedance (perfect voltage source)\n\u2022 Infinite open-loop gain\n\nReal op-amps like the classic LM741 closely approximate these ideals for most applications.",
+                    content = "An operational amplifier (op-amp) is a high-gain voltage amplifier with differential inputs. The ideal op-amp has three key properties:\n\n\u2022 Infinite input impedance (no current flows into the inputs)\n\u2022 Zero output impedance (perfect voltage source)\n\u2022 Infinite open-loop gain\n\nReal op-amps come close enough for this model to work in many low-frequency circuits. But a real output can't go beyond its supply voltages (the rails). A classic LM741 on \u00B115V supplies typically stops at about \u00B114V.",
                     keyPoint = "Ideal: infinite input impedance, zero output impedance, infinite gain"
                 ),
                 LessonSection(
                     heading = "The Golden Rules",
-                    content = "When an op-amp is used with negative feedback (output connected back to the inverting input), two golden rules simplify all analysis:\n\n1. No current flows into either input terminal (infinite input impedance)\n2. The op-amp adjusts its output to make V+ = V\u207B (virtual short)\n\nThese two rules let you analyze any op-amp circuit using only Ohm's Law and KCL!",
+                    content = "When an op-amp is used with negative feedback (output connected back to the inverting input), two golden rules simplify all analysis:\n\n1. No current flows into either input terminal (infinite input impedance)\n2. The op-amp adjusts its output to make V+ = V\u207B (virtual short)\n\nThese two rules let you analyze any op-amp circuit using only Ohm's Law and KCL!\n\nThe virtual short only holds while the output stays within its limits. If gain \u00D7 input asks for more than the supplies allow, the output saturates (gets stuck near a rail) and V+ no longer equals V\u207B.",
                     keyPoint = "Golden Rules: (1) No input current, (2) V+ = V\u207B with negative feedback"
                 ),
                 LessonSection(
                     heading = "Inverting Amplifier",
-                    content = "The inverting amplifier connects the input through R_in to the inverting (\u207B) terminal, with feedback resistor R_f from output to the inverting terminal. The non-inverting (+) terminal is grounded.\n\nThe output is an amplified, inverted version of the input. The gain is determined entirely by the two resistors.\n\nExample: R_f = 10k\u03A9, R_in = 1k\u03A9 \u2192 Gain = -10",
+                    content = "The inverting amplifier connects the input through R_in to the inverting (\u207B) terminal, with feedback resistor R_f from output to the inverting terminal. The non-inverting (+) terminal is grounded.\n\nThe output is an amplified, inverted version of the input. The gain is determined entirely by the two resistors.\n\nExample: R_f = 10k\u03A9, R_in = 1k\u03A9 \u2192 Gain = -10, so +0.5V in gives -5V out.\n\nCheck the limits too: a gain of -100 with +0.2V in asks for -20V. On \u00B115V supplies the output saturates near -14V instead.",
                     formula = "Gain = -R_f / R_in",
                     keyPoint = "Negative sign means the output is inverted (180\u00B0 phase shift)"
                 ),
@@ -66,6 +66,12 @@ object OpAmpsContent {
                     content = "The summing amplifier is an extension of the inverting amplifier with multiple inputs, each through its own resistor. The output is a weighted sum of all inputs.\n\nIf all input resistors are equal (R), the output is proportional to the sum of inputs. This circuit is used in audio mixers, DACs, and analog computing.\n\nFor equal input resistors: V_out = -(R_f/R)(V\u2081 + V\u2082 + V\u2083 + ...)",
                     formula = "V_out = -R_f(V\u2081/R\u2081 + V\u2082/R\u2082 + ...)",
                     keyPoint = "Each input is weighted by R_f / R_input"
+                ),
+                LessonSection(
+                    heading = "Difference Amplifier",
+                    content = "A difference amplifier uses both inputs. V\u2081 goes through R\u2081 to the inverting terminal, with R\u2082 as feedback. V\u2082 goes through a matching R\u2081 to the non-inverting terminal, with a matching R\u2082 from there to ground.\n\nWith matched resistors, anything common to both inputs cancels and only the difference is amplified. That's how small sensor signals are picked out of shared noise.\n\nExample: R\u2082/R\u2081 = 10, V\u2081 = 1.0V, V\u2082 = 1.2V \u2192 V_out = 10 \u00D7 0.2 = 2V",
+                    formula = "V_out = (R\u2082/R\u2081)(V\u2082 - V\u2081)",
+                    keyPoint = "Amplifies the difference, rejects what both inputs share"
                 )
             )
         ),
@@ -119,6 +125,32 @@ object OpAmpsContent {
                     ),
                     correctIndex = 1,
                     explanation = "This is the 'virtual short': with negative feedback the huge open-loop gain forces V+ ≈ V−. With the 'no input current' rule it's how you analyse op-amp circuits."
+                ),
+                Question.MultipleChoice(
+                    id = "oa_mc5",
+                    questionText = "An inverting amplifier has R_f = 10kΩ and R_in = 1kΩ, on ±15V supplies. The input is +0.5V. What is the output?",
+                    options = listOf(
+                        "+5V",
+                        "−5V",
+                        "+5.5V",
+                        "−0.05V"
+                    ),
+                    correctIndex = 1,
+                    explanation = "Gain = −R_f/R_in = −10, so V_out = −10 × 0.5V = −5V. A positive input gives a negative output. " +
+                        "(+5.5V would be the non-inverting circuit, with a gain of 11.)"
+                ),
+                Question.MultipleChoice(
+                    id = "oa_mc6",
+                    questionText = "An inverting amplifier with a gain of −100 runs on ±15V supplies. The input is +0.2V. What is the output?",
+                    options = listOf(
+                        "−20V",
+                        "+20V",
+                        "Stuck a little above −15V",
+                        "Stuck a little below +15V"
+                    ),
+                    correctIndex = 2,
+                    explanation = "The gain asks for −100 × 0.2V = −20V, but the output can't go beyond the supplies. It saturates near the " +
+                        "negative rail (about −14V for an LM741)."
                 )
             ),
             generators = listOf(
@@ -183,10 +215,10 @@ object OpAmpsContent {
                     val v2 = v1 + diffSteps.pick(r)
                     val vout = ratio * (v2 - v1)
                     Numeric(
-                        text = "A difference amplifier has R₂/R₁ = ${fmt(ratio)} (matched pairs). With V₁ = ${fmt(v1)}V and " +
-                            "V₂ = ${fmt(v2)}V, what is V_out = (R₂/R₁)(V₂ − V₁), in Volts?",
+                        text = "A difference amplifier has R₂/R₁ = ${fmt(ratio)} (matched pairs). With V₁ = ${fmt(v1)}V on the inverting side and " +
+                            "V₂ = ${fmt(v2)}V on the non-inverting side, what is V_out, in Volts?",
                         answer = vout, unit = "V",
-                        explanation = "Only the difference is amplified: V_out = ${fmt(ratio)} × (${fmt(v2)} − ${fmt(v1)}) = ${fmt(vout)}V"
+                        explanation = "Only the difference is amplified: V_out = (R₂/R₁)(V₂ − V₁) = ${fmt(ratio)} × (${fmt(v2)} − ${fmt(v1)}) = ${fmt(vout)}V"
                     )
                 }
             )
