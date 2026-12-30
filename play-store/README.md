@@ -79,7 +79,7 @@ Google requires **at least 12 testers opted in continuously for 14 days** before
 production. Testers who leave early don't count, so invite a few extra (15–20).
 1. **Test and release → Testing → Closed testing → Create track** (or use "Alpha").
 2. **Testers:** create an email list with your testers' Google account emails.
-3. **Create release:** upload `CircuitQueest-v2.5.aab`, release notes from `listing/release-notes.txt`,
+3. **Create release:** upload the current release's `.aab` (build it with `scripts/build-play-bundle.sh`), release notes from `listing/release-notes.txt`,
    review and roll out.
 4. Copy the **opt-in link** and send it to testers. Each must open it, tap *Become a tester*, then
    install from the Play Store link — and stay opted in for 14 days.

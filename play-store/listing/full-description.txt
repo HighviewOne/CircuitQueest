@@ -17,19 +17,19 @@ CircuitQuEEst turns EE fundamentals into a quest map. Read a short lesson, pass 
 Each lesson is a handful of focused sections with the key formula highlighted and a "key insight" to remember.
 
 ✅ QUIZZES THAT TEACH
-Multiple-choice and numeric questions with instant feedback and a worked explanation for every answer. Score 60% to pass and unlock the next quest.
+Multiple-choice and numeric questions with instant feedback and a worked explanation for every answer. Score 60% to pass and unlock the next quest. Each try draws 7 questions from a larger pool, with new numbers in the numeric problems.
 
 🔁 REVIEW MODE
 Every question you miss goes into your review queue. Replay just those questions until you get them right.
 
 🏆 XP AND LEVELS
-Earn XP for lessons, quiz points, and your first pass on each topic. Retakes only reward beating your best score, so your level reflects what you actually know.
+Earn XP for lessons, quiz points, and your first pass on each topic. Retakes only reward beating your best score, so your level reflects what you actually know. A daily streak counts the days in a row you study.
 
 🔷 BLUEPRINT MODE
 Switch from the dark cockpit theme to a PCB-blueprint look with one tap.
 
 🔒 PRIVATE AND OFFLINE
-No account, no ads, no tracking. The app doesn't even request internet access — your progress stays on your device.
+No account, no ads, no tracking. The app doesn't request internet access. Your progress is saved on your device and the developer never receives it. If you have Android backup turned on, Google may include it in your phone's backup.
 
 Made for students, hobbyists, makers, and anyone brushing up for exams or interviews.
 

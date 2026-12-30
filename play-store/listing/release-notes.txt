@@ -1,3 +1,4 @@
-New in 2.5:
-• Review mode: questions you miss go into a review queue so you can practise them until you get them right. Start from the ⟲ chip on the quest map or "Review mistakes" after a quiz.
-• Updated for Android 16.
+New in 2.7:
+• Bigger question pools for all 42 topics. Each quiz draws 7 questions, and numeric problems get new numbers every time.
+• Study streaks: see how many days in a row you've studied.
+• Review mode: replay the questions you missed until you get them right.
